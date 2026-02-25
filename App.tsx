@@ -1,20 +1,37 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import LeagueDetailScreen from './src/screens/LeagueDetailsScreen';
+import LeagueScreen from './src/screens/LeagueScreen';
+import TeamDetailsScreen from './src/screens/TeamDetailsScreen';
+
+import { paramList } from './src/types/navigation';
+
+
+const Stack = createNativeStackNavigator<paramList>();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+<NavigationContainer>
+ <Stack.Navigator initialRouteName= "Leagues"> 
+  <Stack.Screen 
+  name='Leagues'
+  component={LeagueScreen}
+  ></Stack.Screen>
+<Stack.Screen
+name = 'LeagueDetails'
+component={LeagueDetailScreen}
+options={({route}) => ({title: route.params.leagueName})}
+></Stack.Screen>
+<Stack.Screen
+name = 'TeamDetails'
+component={TeamDetailsScreen}
+options={({route}) => ({title: route.params.teamName})}
+></Stack.Screen>
+
+ </Stack.Navigator>
+</NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
